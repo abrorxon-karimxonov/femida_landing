@@ -7,10 +7,6 @@ import { useTranslations } from "next-intl";
 
 import { BtnBasic, InputBasic, TextAreaBasic } from "@/shared/ui";
 
-const TOKEN = "8127852839:AAHNyyDw5FDiBZ0ltqlCNiRBPReBBqq6cJk";
-const CHAT_ID = "8451394639";
-const URL = `https://api.telegram.org/bot${TOKEN}/sendMessage`;
-
 export const ContactForm = () => {
   const t = useTranslations("contactForm");
   const form = useForm({
@@ -24,24 +20,12 @@ export const ContactForm = () => {
   });
 
   const handleSubmitted = (values: typeof form.values) => {
-    const text = `
-    📩 Получена новая форма:\n
-    👤 Имя: ${values.name}\n
-    📧 Телефон: ${values.phone}\n
-    📍 Тема: ${values.topic || "Нет сообщения"}\n
-    💬 Сообщение: ${values.message || "Нет сообщения"}
-    `;
-
-    fetch(URL, {
+    fetch("/api/contact", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({
-        chat_id: CHAT_ID,
-        text: text,
-        parse_mode: "HTML",
-      }),
+      body: JSON.stringify(values),
     })
       .then((res) => {
         if (!res.ok) {
