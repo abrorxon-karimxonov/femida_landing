@@ -8,7 +8,6 @@ import { type CSSProperties, useEffect, useRef } from "react";
 
 import { useLocale, useTranslations } from "next-intl";
 
-import { isPhone } from "@/shared/lib/phone";
 import { BtnBasic, InputBasic, TextAreaBasic } from "@/shared/ui";
 
 // Bot trap: off screen and out of the Tab order, so people never fill it in;
@@ -34,9 +33,6 @@ export const ContactForm = () => {
       phone: "",
       topic: "",
       message: "",
-    },
-    validate: {
-      phone: (value) => (isPhone(value) ? null : t("errorPhone")),
     },
   });
 
@@ -64,6 +60,10 @@ export const ContactForm = () => {
         website: trapRef.current?.value ?? "",
         fillMs: Date.now() - openedAt.current,
         captcha,
+        page: window.location.href,
+        referrer: document.referrer,
+        screen: `${window.screen.width}×${window.screen.height}`,
+        timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
       }),
     })
       .then((res) => {

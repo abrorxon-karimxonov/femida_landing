@@ -345,7 +345,6 @@
     "placeholderName": "Your name",
     "labelPhone": "Phone",
     "placeholderPhone": "Your phone number",
-    "errorPhone": "Enter a valid phone number",
     "errorCaptcha": "Please confirm you are not a robot and send again.",
     "labelTopic": "Subject",
     "placeholderTopic": "Enter here",
