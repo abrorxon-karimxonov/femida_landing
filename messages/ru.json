@@ -345,6 +345,8 @@
     "placeholderName": "Ваше имя",
     "labelPhone": "Номер",
     "placeholderPhone": "Ваш номер телефон",
+    "errorPhone": "Введите корректный номер телефона",
+    "errorCaptcha": "Подтвердите, что вы не робот, и отправьте ещё раз.",
     "labelTopic": "Тема",
     "placeholderTopic": "Введите сюда",
     "labelMessage": "Сообщение",

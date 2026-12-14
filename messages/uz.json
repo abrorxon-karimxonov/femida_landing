@@ -345,6 +345,8 @@
     "placeholderName": "Ismingiz",
     "labelPhone": "Telefon",
     "placeholderPhone": "Telefon raqamingiz",
+    "errorPhone": "To‘g‘ri telefon raqamini kiriting",
+    "errorCaptcha": "Robot emasligingizni tasdiqlang va qayta yuboring.",
     "labelTopic": "Mavzu",
     "placeholderTopic": "Bu yerga yozing",
     "labelMessage": "Xabar",
