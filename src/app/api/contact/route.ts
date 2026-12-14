@@ -158,8 +158,7 @@ export async function POST(req: Request) {
     rich_message: {
       html:
         `<h3>📩 Новая заявка с сайта</h3>` +
-        `<table bordered striped>${row("Имя", name)}${row("Телефон", phoneCell)}${row("Тема", topic)}</table>` +
-        `<p><b>Сообщение:</b><br>${message}</p>` +
+        `<table bordered striped>${row("Имя", name)}${row("Телефон", phoneCell)}${row("Тема", topic)}${row("Сообщение", message)}</table>` +
         `<details><summary>ℹ️ О посетителе</summary>${visitor(req, body)}</details>`,
     },
     ...(ip && { reply_markup: blockButton(ip, false) }),
